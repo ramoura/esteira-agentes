@@ -1,0 +1,17 @@
+# Copie para produtos/<nome>.yaml. O <nome> é o que você passa a `esteira iniciar`.
+clone: ~/caminho/para/o/clone/do/produto   # o clone que você já usa; os worktrees ficam fora dele
+base: main                                 # ramo de onde a execução parte e para onde o PR aponta
+remoto: origin
+modelo: null                               # modelo do Devin CLI (--model); null usa o padrão da conta
+max_paralelo: 2                            # sessões simultâneas por onda
+
+# Comandos que os agentes podem rodar sem perguntar (viram Exec(...) na configuração da sessão).
+# Só os focais: testes de um arquivo, lint, typecheck.
+exec_permitidos:
+  - npm test
+  - npm run lint
+
+# Suíte que o coordenador roda uma vez por onda, no ramo da história, depois dos merges.
+testes:
+  onda:
+    - npm test

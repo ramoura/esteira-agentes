@@ -1,0 +1,31 @@
+{
+  // Base da configuração que o coordenador passa a cada sessão com --config.
+  // O coordenador acrescenta: Write(.esteira/out/**), os Exec(...) do produto
+  // (produtos/<nome>.yaml, exec_permitidos) e os hooks de hooks/.
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Exec(git status)",
+      "Exec(git diff)",
+      "Exec(git log)",
+      "Exec(git show)",
+      "Exec(git ls-files)",
+      "Exec(git grep)",
+      "Exec(ls)",
+      "Exec(cat)",
+      "Exec(rg)",
+      "Exec(grep)",
+      "Exec(find)"
+    ],
+    "deny": [
+      "Exec(sudo)",
+      "Exec(git push)",
+      "Exec(git commit)",
+      "Exec(git merge)",
+      "Exec(git rebase)",
+      "Exec(gh)",
+      "Write(**/.env*)",
+      "Write(.git/**)"
+    ]
+  }
+}
